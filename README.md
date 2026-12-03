@@ -97,32 +97,12 @@ flowchart TB
   
 
 
-## 🎙️ Indic Language Accessibility Layer (Sarvam AI) 🏆
+ 🎙️ Indic Language Accessibility Layer (Sarvam AI) 🏆
 
 
 
 Smart-grid dashboards typically assume high English literacy and tech-savviness, creating severe adoption barriers for residential communities in India. AgentGrid breaks this barrier by wrapping the entire operating system in a multilingual voice-to-action pipeline built on **Sarvam AI's speech stack**. Residents can manage their entire microgrid naturally in **Hindi, Telugu, Urdu, and Indian English**.
 
-                    ┌──────────────────────────────┐
-                    │ LangGraph & Dispatch Engine  │
-                    └──────────────┬───────────────┘
-                                   │
-                                   ▼
-                           [System Action]
-
-  [User Voice Command] 🗣️
-          │
-          ▼ (STT: saaras:v3)
-  [Structured Vernacular Text]
-          │
-          ▼ (Translation: mayura:v1)
-  [English Queries]
-          │
-          ▼ (Translation: mayura:v1)
-  [Vernacular Action/Response]
-          │
-          ▼ (TTS: bulbul:v3)
-  [Natural Audio Feedback] 🔊
 
 ### 🎮 Immersive 3D Digital Twin UI
 AgentGrid doesn't just output charts—it provides a stunning **interactive 3D environment** that acts as your window into the ecosystem.
