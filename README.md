@@ -53,6 +53,50 @@ Once the state graph is fully enriched, it feeds into a centralized dispatch eng
 
 </details>
 
+
+## System Architecture
+
+```mermaid
+flowchart TB
+    U["User"] --> FE["Next.js Frontend<br/>Dashboard • 3D Digital Twin • Analytics"]
+
+    FE <-->|"REST API + WebSockets"| BE["FastAPI Backend"]
+
+    FE <-->|"Voice Input / Output"| SA["Sarvam AI<br/>Saaras v3 • Mayura v1 • Bulbul v3"]
+
+    BE <--> LG["LangGraph Orchestrator<br/>Shared CommunityState"]
+
+    subgraph AGENTS["Specialized Energy Agents"]
+        A1["Solar Agent"]
+        A2["Battery Agent"]
+        A3["Demand Agent"]
+        A4["EV Agent"]
+        A5["Grid Agent"]
+    end
+
+    LG <--> AGENTS
+    LG <--> LLM["Groq LLM<br/>Contextual Reasoning"]
+
+    AGENTS --> OE["Energy Optimization Engine<br/>Decision Aggregation & Feasibility"]
+
+    OE --> ES["Smart Microgrid<br/>Solar • Battery • Home • EV • Grid"]
+
+    ES -->|"Updated Energy State"| LG
+    OE -->|"Real-Time Events"| BE
+    BE -->|"WebSocket Updates"| FE
+```
+
+### Architecture Components
+
+- **Frontend:** Next.js, React Three Fiber and Three.js for the interactive dashboard, 3D energy visualization and analytics.
+- **Backend:** FastAPI with REST APIs and WebSockets for agent communication and real-time state updates.
+- **Orchestration:** LangGraph coordinates five specialized energy agents through a shared `CommunityState`.
+- **AI Intelligence:** Groq-powered LLMs enable contextual reasoning and agent decision-making.
+- **Optimization:** A deterministic engine aggregates agent decisions and evaluates energy allocation feasibility.
+- **Voice Interface:** Sarvam AI provides multilingual speech recognition, translation and speech generation.
+  
+
+
 ## 🎙️ Indic Language Accessibility Layer (Sarvam AI) 🏆
 
 
